@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Lab - Bereket Asres</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f6;
+      color: #1e293b;
+      margin: 0;
+      padding: 30px;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .page-wrap {
+      max-width: 620px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid #1d4ed8;
+      padding: 22px 26px;
+    }
+
+    .top-info {
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .top-info h2,
+    .top-info h3 {
+      margin: 0 0 6px 0;
+      color: #0f172a;
+    }
+
+    .top-info p {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .lab-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0 0;
+    }
+
+    .lab-list li {
+      margin-bottom: 8px;
+    }
+
+    .lab-list a {
+      display: block;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      background-color: #f8fafc;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .lab-list a:hover {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #1d4ed8;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    label {
+      display: inline-block;
+      width: 95px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    input {
+      padding: 6px 8px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    button {
+      padding: 6px 12px;
+      font-size: 14px;
+      border: 1px solid #1d4ed8;
+      background-color: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    .output-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-left: 4px solid #2563eb;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      min-height: 20px;
+    }
+
+    .calc-box {
+      width: 224px;
+      padding: 10px;
+      border: 1px solid #1e293b;
+      background-color: #1e293b;
+    }
+
+    .calc-screen {
+      padding: 8px;
+      text-align: right;
+      margin-bottom: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: Consolas, monospace;
+    }
+
+    .top-line {
+      font-size: 12px;
+      min-height: 15px;
+      color: #94a3b8;
+    }
+
+    .bottom-line {
+      font-size: 20px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .btn-grid button {
+      height: 36px;
+      padding: 0;
+      background-color: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
+
+    .btn-grid button:hover {
+      background-color: #475569;
+    }
+
+    .btn-grid button.op {
+      background-color: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-grid button.op:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-grid button.clr {
+      background-color: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .btn-grid button.clr:hover {
+      background-color: #b91c1c;
+    }
+
+    .btn-grid button.eq {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-grid button.eq:hover {
+      background-color: #15803d;
+    }
+
+    .span-two {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div id="homeView">
+      <div class="top-info">
+        <h2>JavaScript Lab Assignment</h2>
+        <p>Name: Bereket Asres &nbsp;|&nbsp; ID: RDCS-056-24B</p>
+      </div>
+
+      <p>Select an exercise below:</p>
+      <ul class="lab-list">
+        <li><a href="#t1" onclick="openTask('t1'); return false;">01. Click Counter</a></li>
+        <li><a href="#t2" onclick="openTask('t2'); return false;">02. Sum of Multiples</a></li>
+        <li><a href="#t3" onclick="openTask('t3'); return false;">03. Name Form</a></li>
+        <li><a href="#t4" onclick="openTask('t4'); return false;">04. Read a Link</a></li>
+        <li><a href="#t5" onclick="openTask('t5'); return false;">05. Full Calculator</a></li>
+        <li><a href="#t6" onclick="openTask('t6'); return false;">06. Grade Calculator</a></li>
+        <li><a href="#t7" onclick="openTask('t7'); return false;">07. Star Triangle</a></li>
+        <li><a href="#t8" onclick="openTask('t8'); return false;">08. Print the Page</a></li>
+        <li><a href="#t9" onclick="openTask('t9'); return false;">09. Day and Time</a></li>
+        <li><a href="#t10" onclick="openTask('t10'); return false;">10. Add to an Array</a></li>
+      </ul>
+    </div>
+
+    <div id="t1" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 1: Click Counter</h3>
+      </div>
+
+      <button onclick="addOne()">Click me</button>
+      <p id="count" style="font-size: 16px;">0</p>
+    </div>
+
+    <div id="t2" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 2: Sum of Multiples</h3>
+      </div>
+
+      <p id="multOut" class="output-box"></p>
+    </div>
+
+    <div id="t3" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 3: Name Form</h3>
+      </div>
+
+      <form onsubmit="greetUser(); return false;">
+        <label for="first">First name:</label>
+        <input type="text" id="first"><br>
+
+        <label for="last">Last name:</label>
+        <input type="text" id="last"><br>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <p id="greetOut" class="output-box"></p>
+    </div>
+
+    <div id="t4" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 4: Read a Link</h3>
+      </div>
+
+      <a id="college" href="https://act.edu.et/">Visit our college</a>
+      &nbsp;
+      <button onclick="readHref()">Show href</button>
+
+      <p id="hrefOut" class="output-box"></p>
+    </div>
+
+    <div id="t5" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 5: Full Calculator</h3>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-screen">
+          <div id="prevLine" class="top-line"></div>
+          <div id="currLine" class="bottom-line">0</div>
+        </div>
+        <div class="btn-grid">
+          <button class="clr" onclick="resetCalc()">C</button>
+          <button class="clr" onclick="backOne()">⌫</button>
+          <button class="op" onclick="pickOp('%')">%</button>
+          <button class="op" onclick="pickOp('/')">÷</button>
+
+          <button onclick="pressNum('7')">7</button>
+          <button onclick="pressNum('8')">8</button>
+          <button onclick="pressNum('9')">9</button>
+          <button class="op" onclick="pickOp('*')">×</button>
+
+          <button onclick="pressNum('4')">4</button>
+          <button onclick="pressNum('5')">5</button>
+          <button onclick="pressNum('6')">6</button>
+          <button class="op" onclick="pickOp('-')">-</button>
+
+          <button onclick="pressNum('1')">1</button>
+          <button onclick="pressNum('2')">2</button>
+          <button onclick="pressNum('3')">3</button>
+          <button class="op" onclick="pickOp('+')">+</button>
+
+          <button class="span-two" onclick="pressNum('0')">0</button>
+          <button onclick="pressDot()">.</button>
+          <button class="eq" onclick="getAnswer()">=</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="t6" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 6: Grade Calculator</h3>
+      </div>
+
+      <label for="studName">Name:</label>
+      <input type="text" id="studName"><br>
+
+      <label for="studMark">Mark:</label>
+      <input type="number" id="studMark"><br>
+
+      <button onclick="checkGrade()">Get grade</button>
+      <p id="gradeText" class="output-box"></p>
+    </div>
+
+    <div id="t7" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 7: Star Triangle</h3>
+      </div>
+
+      <label for="rows">Rows:</label>
+      <input type="number" id="rows">
+      <button onclick="drawStars()">Draw</button>
+
+      <pre id="starsOut" class="output-box"></pre>
+    </div>
+
+    <div id="t8" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 8: Print the Page</h3>
+      </div>
+
+      <p>Some text to print ...</p>
+      <button onclick="printNow()">Print this page</button>
+    </div>
+
+    <div id="t9" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 9: Day and Time</h3>
+      </div>
+
+      <div class="output-box">
+        <p id="dayText" style="margin: 0 0 6px 0;"></p>
+        <p id="timeText" style="margin: 0;"></p>
+      </div>
+    </div>
+
+    <div id="t10" class="task" style="display: none;">
+      <a class="back-link" href="#home" onclick="goHome(); return false;">← Back to Home</a>
+      <div class="top-info">
+        <h3>Exercise 10: Add to an Array</h3>
+      </div>
+
+      <input type="text" id="valBox">
+      <button onclick="pushItem()">Add</button>
+      <button onclick="listItems()">Display</button>
+
+      <div id="listBox" class="output-box"></div>
+    </div>
+
+  </div>
+
+  <script>
+    var activeTab = "home";
+
+    function openTask(id) {
+      document.getElementById("homeView").style.display = "none";
+      var all = document.getElementsByClassName("task");
+      for (var i = 0; i < all.length; i++) {
+        all[i].style.display = "none";
+      }
+      document.getElementById(id).style.display = "block";
+      activeTab = id;
+    }
+
+    function goHome() {
+      var all = document.getElementsByClassName("task");
+      for (var i = 0; i < all.length; i++) {
+        all[i].style.display = "none";
+      }
+      document.getElementById("homeView").style.display = "block";
+      activeTab = "home";
+    }
+
+    var clicks = 0;
+    var fontSz = 16;
+
+    function addOne() {
+      clicks = clicks + 1;
+      fontSz = fontSz + 2;
+      var p = document.getElementById("count");
+      p.textContent = clicks;
+      p.style.fontSize = fontSz + "px";
+    }
+
+    var total = 0;
+    var x = 1;
+
+    while (x < 1000) {
+      if (x % 3 == 0 || x % 5 == 0) {
+        total = total + x;
+      }
+      x++;
+    }
+
+    document.getElementById("multOut").textContent =
+      "Sum of multiples of 3 or 5 below 1000: " + total;
+
+    function greetUser() {
+      var fn = document.getElementById("first").value.trim();
+      var ln = document.getElementById("last").value.trim();
+      var full = (fn + " " + ln).trim();
+      document.getElementById("greetOut").textContent = "Hello, " + full;
+    }
+
+    function readHref() {
+      var link = document.getElementById("college");
+      document.getElementById("hrefOut").textContent = link.getAttribute("href");
+    }
+
+    var firstNumber = "";
+    var secondNumber = "";
+    var operator = "";
+    var finished = false;
+
+    function showOp(op) {
+      if (op == "*") return "×";
+      if (op == "/") return "÷";
+      return op;
+    }
+
+    function updateCalc() {
+      if (operator == "") {
+        document.getElementById("prevLine").textContent = "";
+        document.getElementById("currLine").textContent = firstNumber == "" ? "0" : firstNumber;
+      } else {
+        document.getElementById("prevLine").textContent = firstNumber + " " + showOp(operator);
+        document.getElementById("currLine").textContent = secondNumber == "" ? "0" : secondNumber;
+      }
+    }
+
+    function pressNum(digit) {
+      if (finished) {
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+        finished = false;
+      }
+      if (operator == "") {
+        firstNumber = firstNumber + digit;
+      } else {
+        secondNumber = secondNumber + digit;
+      }
+      updateCalc();
+    }
+
+    function pressDot() {
+      if (finished) {
+        firstNumber = "0.";
+        secondNumber = "";
+        operator = "";
+        finished = false;
+        updateCalc();
+        return;
+      }
+      if (operator == "") {
+        if (firstNumber.indexOf(".") == -1) {
+          firstNumber = (firstNumber == "" ? "0" : firstNumber) + ".";
+        }
+      } else {
+        if (secondNumber.indexOf(".") == -1) {
+          secondNumber = (secondNumber == "" ? "0" : secondNumber) + ".";
+        }
+      }
+      updateCalc();
+    }
+
+    function pickOp(opChar) {
+      if (firstNumber == "" || firstNumber == "Error") return;
+      if (secondNumber != "") {
+        getAnswer();
+      }
+      operator = opChar;
+      finished = false;
+      updateCalc();
+    }
+
+    function resetCalc() {
+      firstNumber = "";
+      secondNumber = "";
+      operator = "";
+      finished = false;
+      updateCalc();
+    }
+
+    function backOne() {
+      if (finished) {
+        resetCalc();
+        return;
+      }
+      if (operator == "") {
+        firstNumber = firstNumber.substring(0, firstNumber.length - 1);
+      } else {
+        secondNumber = secondNumber.substring(0, secondNumber.length - 1);
+      }
+      updateCalc();
+    }
+
+    function getAnswer() {
+      if (firstNumber == "" || operator == "" || secondNumber == "") return;
+
+      var a = Number(firstNumber);
+      var b = Number(secondNumber);
+      var res;
+
+      switch (operator) {
+        case "+":
+          res = a + b;
+          break;
+        case "-":
+          res = a - b;
+          break;
+        case "*":
+          res = a * b;
+          break;
+        case "/":
+          if (b == 0) {
+            res = "Error";
+          } else {
+            res = a / b;
+          }
+          break;
+        case "%":
+          if (b == 0) {
+            res = "Error";
+          } else {
+            res = a % b;
+          }
+          break;
+      }
+
+      document.getElementById("prevLine").textContent =
+        firstNumber + " " + showOp(operator) + " " + secondNumber;
+      document.getElementById("currLine").textContent = res;
+
+      if (res == "Error") {
+        firstNumber = "";
+      } else {
+        firstNumber = String(res);
+      }
+      secondNumber = "";
+      operator = "";
+      finished = true;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (activeTab != "t5") return;
+
+      if (e.key >= "0" && e.key <= "9") {
+        pressNum(e.key);
+      } else if (e.key == "+" || e.key == "-" || e.key == "*" || e.key == "/" || e.key == "%") {
+        pickOp(e.key);
+      } else if (e.key == ".") {
+        pressDot();
+      } else if (e.key == "Backspace") {
+        backOne();
+      } else if (e.key == "Escape" || e.key == "c" || e.key == "C") {
+        resetCalc();
+      } else if (e.key == "Enter" || e.key == "=") {
+        e.preventDefault();
+        getAnswer();
+      }
+    });
+
+    function checkGrade() {
+      var name = document.getElementById("studName").value.trim();
+      var raw = document.getElementById("studMark").value;
+      var m = Number(raw);
+      var out = document.getElementById("gradeText");
+
+      if (raw == "" || isNaN(m) || m < 0 || m > 100) {
+        out.textContent = "Invalid mark! Enter a number from 0 to 100.";
+        return;
+      }
+
+      var g;
+      if (m >= 90) {
+        g = "A";
+      } else if (m >= 80) {
+        g = "B";
+      } else if (m >= 70) {
+        g = "C";
+      } else if (m >= 60) {
+        g = "D";
+      } else {
+        g = "F";
+      }
+
+      out.textContent = name + ": " + m + " → " + g;
+    }
+
+    function drawStars() {
+      var r = Number(document.getElementById("rows").value);
+      var out = document.getElementById("starsOut");
+
+      if (r < 1) {
+        out.textContent = "Enter 1 or more rows.";
+        return;
+      }
+
+      var result = "";
+      for (var i = 1; i <= r; i++) {
+        for (var k = 1; k <= i; k++) {
+          result = result + "*";
+        }
+        if (i < r) {
+          result = result + "\n";
+        }
+      }
+      out.textContent = result;
+    }
+
+    function printNow() {
+      window.print();
+    }
+
+    function runClock() {
+      var now = new Date();
+      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var dayName = days[now.getDay()];
+
+      var hr = now.getHours();
+      var min = now.getMinutes();
+      var sec = now.getSeconds();
+      var period = "AM";
+
+      if (hr >= 12) {
+        period = "PM";
+      }
+      if (hr > 12) {
+        hr = hr - 12;
+      }
+      if (hr == 0) {
+        hr = 12;
+      }
+
+      if (min < 10) min = "0" + min;
+      if (sec < 10) sec = "0" + sec;
+
+      document.getElementById("dayText").textContent = "Today is: " + dayName + ".";
+      document.getElementById("timeText").textContent =
+        "Current time is: " + hr + " " + period + ": " + min + ": " + sec;
+    }
+
+    runClock();
+    setInterval(runClock, 1000);
+
+    var arr = [];
+
+    function pushItem() {
+      var txt = document.getElementById("valBox").value;
+      if (txt != "") {
+        arr[arr.length] = txt;
+        document.getElementById("valBox").value = "";
+      }
+    }
+
+    function listItems() {
+      var area = document.getElementById("listBox");
+      area.textContent = "";
+      for (var i = 0; i < arr.length; i++) {
+        var line = document.createElement("p");
+        line.style.margin = "4px 0";
+        line.textContent = "Element " + i + " = " + arr[i];
+        area.appendChild(line);
+      }
+    }
+  </script>
+
+</body>
+</html>
